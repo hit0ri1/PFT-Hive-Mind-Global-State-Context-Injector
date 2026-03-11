@@ -1,0 +1,312 @@
+{
+  "schema": "pf-context-payload-v1",
+  "payload_id": "8906ea05-ad53-465e-9ff7-79ee6faba0b1",
+  "produced_at": "2026-03-11T12:48:03.130020+00:00",
+  "source_snapshot": {
+    "snapshot_id": "snap-20260311-001",
+    "captured_at": "2026-03-11T08:00:00+00:00"
+  },
+  "injector_version": "1.0.0",
+  "network_digest": {
+    "epoch": 4821,
+    "chain_height": 9204817,
+    "unl_health": "29/34",
+    "consensus_pct": 85.3,
+    "tps_current": 412,
+    "ledger_close_ms": 3850
+  },
+  "routing_context": {
+    "severity": "critical",
+    "escalation_required": true,
+    "active_agents": [
+      "ys-node-01",
+      "ys-node-02",
+      "ys-node-03",
+      "hm-coord-02",
+      "vh-monitor-01",
+      "vh-monitor-02",
+      "task-node-01",
+      "task-node-02"
+    ],
+    "suppressed_agents": [
+      "ys-node-04",
+      "vh-monitor-03"
+    ],
+    "override_flags": {
+      "force_escalate": false,
+      "maintenance_mode": false,
+      "read_only": false
+    },
+    "last_consensus": {
+      "consensus_id": "7938d811-fab7-4217-a3ef-bf4ea1488886",
+      "winning_action": "rotate_yield",
+      "winning_protocol": "pendle",
+      "routing_hint": "task_node",
+      "produced_at": "2026-03-11T07:58:44+00:00"
+    }
+  },
+  "signal_count": 11,
+  "routing_signals": [
+    {
+      "signal_id": "56105728",
+      "category": "task_queue",
+      "subcategory": "stalled_task",
+      "urgency_score": 22.343,
+      "description": "Task task-0091 (critical) has been stalled for 187 min. Assigned: hm-coord-02. Description: Rebalance Pendle PT-stETH allocation post-oracle update.",
+      "affected_entities": [
+        "task-0091",
+        "hm-coord-02"
+      ],
+      "recommended_action": "reassign_or_cancel_task; notify_hive_mind",
+      "escalate": true,
+      "tags": [
+        "tasks",
+        "stalled",
+        "critical",
+        "yield",
+        "pendle",
+        "rebalance"
+      ]
+    },
+    {
+      "signal_id": "61f297db",
+      "category": "task_queue",
+      "subcategory": "queue_pressure",
+      "urgency_score": 20.64,
+      "description": "Task queue pressure: 312 stalled, 1204 pending, 12 critical unresolved.",
+      "affected_entities": [
+        "task_node",
+        "hive_mind"
+      ],
+      "recommended_action": "scale_agent_pool; prioritise_drain_stalled",
+      "escalate": true,
+      "tags": [
+        "tasks",
+        "queue_pressure"
+      ]
+    },
+    {
+      "signal_id": "0a74bfe7",
+      "category": "task_queue",
+      "subcategory": "stalled_task",
+      "urgency_score": 13.579,
+      "description": "Task task-0088 (high) has been stalled for 72 min. Assigned: ys-node-01. Description: Morpho vault cap approaching \u00e2\u20ac\u201d assess deposit ceiling.",
+      "affected_entities": [
+        "task-0088",
+        "ys-node-01"
+      ],
+      "recommended_action": "ping_assigned_agent; set_watchdog",
+      "escalate": false,
+      "tags": [
+        "tasks",
+        "stalled",
+        "high",
+        "morpho",
+        "vault",
+        "capacity"
+      ]
+    },
+    {
+      "signal_id": "072181b9",
+      "category": "task_queue",
+      "subcategory": "unassigned_critical",
+      "urgency_score": 12.5,
+      "description": "1 critical task(s) have no assigned agent: task-0104.",
+      "affected_entities": [
+        "task-0104"
+      ],
+      "recommended_action": "immediate_agent_assignment_via_hive_mind",
+      "escalate": true,
+      "tags": [
+        "tasks",
+        "critical",
+        "unassigned"
+      ]
+    },
+    {
+      "signal_id": "215492f2",
+      "category": "yield_position",
+      "subcategory": "risk_threshold",
+      "urgency_score": 10.06,
+      "description": "HLP position alert 'risk_threshold': capacity 83.0% used, TVL $909,830, APY 6.4%.",
+      "affected_entities": [
+        "hlp",
+        "yield_sentinel"
+      ],
+      "recommended_action": "execute_risk_rotation; notify_signal_arbiter",
+      "escalate": true,
+      "tags": [
+        "yield",
+        "hlp",
+        "risk_threshold"
+      ]
+    },
+    {
+      "signal_id": "8600a1d9",
+      "category": "track_health",
+      "subcategory": "yield_sentinel",
+      "urgency_score": 9.8,
+      "description": "yield_sentinel is DEGRADED. Nodes: 3/5 active. Signal age: 94s. Queue depth: 18. Error rate: 4.2%. Last error: 'feed_timeout on ys-node-04'.",
+      "affected_entities": [
+        "yield_sentinel"
+      ],
+      "recommended_action": "reassign_tasks_from_yield_sentinel",
+      "escalate": true,
+      "tags": [
+        "track_health",
+        "yield_sentinel",
+        "degraded"
+      ]
+    },
+    {
+      "signal_id": "75c5399c",
+      "category": "yield_position",
+      "subcategory": "near_cap",
+      "urgency_score": 9.52,
+      "description": "PENDLE position alert 'near_cap': capacity 91.0% used, TVL $1,920,400, APY 14.2%.",
+      "affected_entities": [
+        "pendle",
+        "yield_sentinel"
+      ],
+      "recommended_action": "reduce_allocation; open_rebalance_task",
+      "escalate": true,
+      "tags": [
+        "yield",
+        "pendle",
+        "near_cap"
+      ]
+    },
+    {
+      "signal_id": "33ec1552",
+      "category": "network",
+      "subcategory": "unl_degraded_nodes",
+      "urgency_score": 6.0,
+      "description": "5 UNL validator(s) degraded. Consensus holding at 85.3%.",
+      "affected_entities": [
+        "validator_health_track"
+      ],
+      "recommended_action": "monitor_closely; flag_for_validator_health_track",
+      "escalate": false,
+      "tags": [
+        "network",
+        "unl",
+        "validators"
+      ]
+    },
+    {
+      "signal_id": "d435ada0",
+      "category": "track_health",
+      "subcategory": "validator_health",
+      "urgency_score": 5.712,
+      "description": "validator_health is WARNING. Nodes: 2/3 active. Signal age: 210s. Queue depth: 0. Error rate: 1.8%. Last error: 'vh-monitor-03 unresponsive'.",
+      "affected_entities": [
+        "validator_health"
+      ],
+      "recommended_action": "monitor_validator_health",
+      "escalate": false,
+      "tags": [
+        "track_health",
+        "validator_health",
+        "warning"
+      ]
+    },
+    {
+      "signal_id": "49336023",
+      "category": "network",
+      "subcategory": "amendment_pending",
+      "urgency_score": 5.0,
+      "description": "2 amendment vote(s) pending ratification. Routing decisions may be invalidated post-amendment.",
+      "affected_entities": [
+        "hive_mind",
+        "task_node"
+      ],
+      "recommended_action": "defer_long_horizon_tasks; await_amendment_outcome",
+      "escalate": false,
+      "tags": [
+        "network",
+        "governance",
+        "amendment"
+      ]
+    },
+    {
+      "signal_id": "a3812637",
+      "category": "routing",
+      "subcategory": "suppressed_agents",
+      "urgency_score": 4.0,
+      "description": "2 agent(s) are suppressed and excluded from routing: ys-node-04, vh-monitor-03.",
+      "affected_entities": [
+        "ys-node-04",
+        "vh-monitor-03"
+      ],
+      "recommended_action": "audit_suppressed_agents; redistribute_load",
+      "escalate": false,
+      "tags": [
+        "routing",
+        "agents",
+        "suppressed"
+      ]
+    }
+  ],
+  "task_summary": {
+    "total": 2847,
+    "by_priority": {
+      "critical": 12,
+      "high": 88,
+      "medium": 634,
+      "low": 2113
+    },
+    "by_status": {
+      "pending": 1204,
+      "in_progress": 891,
+      "stalled": 312,
+      "review": 440
+    },
+    "oldest_stalled_minutes": 187
+  },
+  "yield_summary": {
+    "total_tvl_usd": 4817230,
+    "positions": [
+      {
+        "protocol": "pendle",
+        "tvl_usd": 1920400,
+        "apy_pct": 14.2,
+        "capacity_used_pct": 91,
+        "alert": "near_cap"
+      },
+      {
+        "protocol": "morpho",
+        "tvl_usd": 1102800,
+        "apy_pct": 9.8,
+        "capacity_used_pct": 78,
+        "alert": null
+      },
+      {
+        "protocol": "maple",
+        "tvl_usd": 884200,
+        "apy_pct": 8.1,
+        "capacity_used_pct": 55,
+        "alert": null
+      },
+      {
+        "protocol": "hlp",
+        "tvl_usd": 909830,
+        "apy_pct": 6.4,
+        "capacity_used_pct": 83,
+        "alert": "risk_threshold"
+      }
+    ]
+  },
+  "diagnostics": {
+    "signals_extracted": 11,
+    "min_urgency_threshold": 1.5,
+    "max_signals_cap": 12,
+    "escalation_signals": [
+      "56105728",
+      "61f297db",
+      "072181b9",
+      "215492f2",
+      "8600a1d9",
+      "75c5399c"
+    ]
+  }
+}
